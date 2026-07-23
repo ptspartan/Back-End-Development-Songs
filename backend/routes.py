@@ -14,11 +14,17 @@ SITE_ROOT = os.path.realpath(os.path.dirname(__file__))
 json_url = os.path.join(SITE_ROOT, "data", "songs.json")
 songs_list: list = json.load(open(json_url))
 
-client = MongoClient(app.config["MONGO_URI"])
-mongodb_service = os.environ.get('MONGODB_SERVICE')
-mongodb_username = os.environ.get('MONGODB_USERNAME')
-mongodb_password = os.environ.get('MONGODB_PASSWORD')
-mongodb_port = os.environ.get('MONGODB_PORT')
+mongodb_service = os.environ.get("MONGODB_SERVICE")
+mongodb_username = os.environ.get("MONGODB_USERNAME")
+mongodb_password = os.environ.get("MONGODB_PASSWORD")
+mongodb_port = os.environ.get("MONGODB_PORT")
+
+if mongodb_username and mongodb_password:
+    url = f"mongodb://{mongodb_username}:{mongodb_password}@{mongodb_service}"
+else:
+    url = f"mongodb://{mongodb_service}"
+
+client = MongoClient(url)
 
 print(f'The value of MONGODB_SERVICE is: {mongodb_service}')
 
